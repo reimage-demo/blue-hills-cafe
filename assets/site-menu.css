@@ -50,3 +50,14 @@ html body .mn-header .mn-trigger {position:static;display:flex!important;flex-di
 @media(min-width:900.001px){.mn-header .mn-trigger,.mn-fallback {display:none!important}}
 
 @media(max-width:900px){[data-header]:has(.mn-header){position:sticky;top:0;z-index:80}}
+
+/* Desktop navigation hover follows RentMeCT's text-color treatment. */
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+  :is(header nav.nav > a:not(.button,.mn-header-action)):hover:not(:focus-visible) {
+    color: var(--blue-dark, #2d6086) !important;
+    background: transparent !important;
+    text-decoration: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+}
