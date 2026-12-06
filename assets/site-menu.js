@@ -110,11 +110,6 @@ function setupNavigation() {
     const height = header.getBoundingClientRect().height;
     root.style.setProperty('--mn-header-height',height+'px');
     for (const [key,value] of Object.entries({x:rect.left+rect.width/2,y:rect.top+rect.height/2,left:logoRect.left,top:logoRect.top,w:logoRect.width,h:logoRect.height})) panel.style.setProperty('--mn-'+key,value+'px');
-    const picture = brand.querySelector('img');
-    if (picture) {
-      const box = picture.getBoundingClientRect();
-      Object.assign(logo.querySelector('img').style,{width:box.width+'px',height:box.height+'px',objectFit:'contain',filter:getComputedStyle(picture).filter});
-    }
     if (!panel.open) return;
     const viewport = panel.getBoundingClientRect().height;
     let top = 60;

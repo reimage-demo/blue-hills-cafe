@@ -31,7 +31,13 @@ html {scroll-padding-top:var(--mn-header-height,76px)}
 html body .mn-header {display:block;position:sticky;top:0;z-index:80;background:var(--mn-bg)!important;color:var(--mn-fg);backdrop-filter:none;padding-top:max(var(--mn-head-pad,0px),env(safe-area-inset-top))}
 html body .mn-header.mn-bar,html body .mn-header .mn-bar {display:flex;align-items:center;flex-wrap:nowrap;gap:0;justify-content:flex-start}
 .mn-header .mn-brand {margin-right:auto;min-width:0;flex-shrink:1}
-.mn-header .mn-brand img {max-width:100%;object-fit:contain}
+/* The original artwork sheet contains two marks. Show its round cafe logo. */
+.mn-header .brand-logo, #mobile-site-menu .brand-logo {
+  display:block;position:relative;flex:none;width:50px;height:50px;overflow:hidden;border-radius:50%;
+}
+.mn-header .brand-logo img, #mobile-site-menu .brand-logo img {
+  position:absolute;left:-4px;top:-4px;width:103px;height:auto;max-width:none;
+}
 .mn-header .mn-brand>span:not(.brand-logo),#mobile-site-menu .mn-logo>span:not(.brand-logo) {display:none}
 html body .mn-header .mn-desktop,html body .mn-header .mn-source,html body .mn-header .mn-desktop-profiles,html body .mn-header .mn-header-action {display:none!important}
 .mn-header .mn-mobile-profiles {display:flex;order:9;flex:none}
@@ -39,7 +45,7 @@ html body .mn-header .mn-trigger {position:static;display:flex!important;flex-di
 .mn-trigger i {display:block;width:22px;height:2px;background:currentColor}
 .mn-header .mn-trigger::before,.mn-header .mn-trigger::after {display:none}
 .mn-fallback {padding:8px 5vw;min-height:60px;font-family:inherit}
-.mn-fallback .mn-brand img {height:44px;width:auto;display:block}
+.mn-fallback .brand-logo img {display:block}
 }
 @media(min-width:900.001px){.mn-header .mn-trigger,.mn-fallback {display:none!important}}
 
