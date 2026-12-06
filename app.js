@@ -9,36 +9,6 @@ const announcement = closureNoticeActive
 header.innerHTML = `<a href="#main" class="skip">Skip to content</a>${closureNoticeActive ? "" : `<div class="announcement">${announcement}</div>`}<header class="site-header"><div class="wrap header-inner"><a class="brand" href="index.html" aria-label="Blue Hills Cafe home"><span class="brand-logo"><img src="assets/blue-hills-brand.jpg" alt="Blue Hills Cafe and Bar tropical logo" width="1050" height="600"></span><span class="brand-name">Blue Hills Cafe<small>CAFE & BAR · HARTFORD, CT</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation">Menu</button><nav class="nav" id="main-navigation" aria-label="Main navigation"><a href="index.html" ${page === "home" ? 'aria-current="page"' : ""}>Home</a><a href="events.html" ${page === "events" ? 'aria-current="page"' : ""}>What’s on</a><a href="host.html" ${page === "host" ? 'aria-current="page"' : ""}>Host an event</a><a class="button" href="host.html#inquire">Plan an event</a></nav></div></header>${closureNoticeActive ? `<div class="announcement closure-announcement">${announcement}</div>` : ""}`;
 document.querySelector("[data-footer]").innerHTML =
   `<footer class="footer"><div class="wrap footer-inner"><div><p class="footer-wordmark">Blue Hills Cafe & Bar</p><p>© ${new Date().getFullYear()} Blue Hills Cafe & Bar</p><p>1329 Albany Avenue · Hartford, Connecticut</p></div><div class="footer-links"><a href="https://www.google.com/maps/search/?api=1&query=1329+Albany+Ave+Hartford+Connecticut" target="_blank" rel="noopener noreferrer">Find us in Hartford</a><a href="tel:+18604361553">(860) 436-1553</a><a href="mailto:${EMAIL}">Get in touch</a></div></div><div class="wrap footer-bottom"><nav class="footer-policy-links" aria-label="Legal and accessibility"><a href="legal.html">Legal</a><a href="privacy.html">Privacy</a><a href="accessibility.html">Accessibility</a><a href="terms.html">Terms</a></nav><p class="footer-credit">Powered By <a href="https://reimagebs.com" target="_blank" rel="noopener noreferrer">REIMAGE BUSINESS SOLUTIONS</a></p></div></footer>`;
-const menuButton = document.querySelector(".menu-toggle");
-const navigation = document.querySelector(".nav");
-const mobileNavigation = window.matchMedia("(max-width: 900px)");
-function closeMenu(restoreFocus = false) {
-  const wasOpen = menuButton.getAttribute("aria-expanded") === "true";
-  menuButton.setAttribute("aria-expanded", "false");
-  navigation.classList.remove("open");
-  menuButton.textContent = "Menu";
-  if (wasOpen && restoreFocus) menuButton.focus();
-}
-menuButton.addEventListener("click", () => {
-  const open = menuButton.getAttribute("aria-expanded") !== "true";
-  menuButton.setAttribute("aria-expanded", String(open));
-  navigation.classList.toggle("open", open);
-  menuButton.textContent = open ? "Close" : "Menu";
-});
-navigation.addEventListener("click", (event) => {
-  if (event.target.closest("a")) closeMenu();
-});
-document.addEventListener("click", (event) => {
-  if (!event.target.closest(".site-header")) closeMenu();
-});
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") closeMenu(true);
-});
-document.addEventListener("focusin", (event) => {
-  if (mobileNavigation.matches && !event.target.closest(".site-header"))
-    closeMenu();
-});
-mobileNavigation.addEventListener("change", () => closeMenu());
 const modal = document.createElement("dialog");
 modal.id = "thursday-special";
 modal.setAttribute("aria-labelledby", "promo-title");
