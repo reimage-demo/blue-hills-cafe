@@ -56,55 +56,66 @@ function showPromoOnce(sessionKey, show) {
 document
   .querySelectorAll("[data-show-promo]")
   .forEach((button) => button.addEventListener("click", showPromo));
-if (page === "home" && !closureNoticeActive) {
-  showPromoOnce("blue-hills-thursday-v2", showPromo);
-}
-// Dates use YYYY-MM-DD, so they can be compared without parsing them as UTC.
-function hidePastEvents(events, today) {
-  events.forEach((event) => {
-    event.hidden = event.dataset.eventDate < today;
-  });
-  return events.filter((event) => !event.hidden);
+function showEventPromotion(promotedEvent) {
+  const eventModal = document.createElement("dialog");
+  eventModal.id = "event-special";
+  eventModal.setAttribute("aria-labelledby", "event-promo-title");
+  eventModal.setAttribute("aria-describedby", "event-promo-description");
+  eventModal.innerHTML = `<div class="promo-close-row"><button class="close-modal" type="button" aria-label="Close event popup">×</button></div><div class="promo-content"><p class="promo-label"></p><h2 id="event-promo-title"></h2><time class="event-promo-date"></time><p id="event-promo-description"></p><a class="button">View event</a></div>`;
+  eventModal.querySelector(".promo-label").textContent = promotedEvent.dataset.paidPromotion === "true" ? "Sponsored event" : "Upcoming event";
+  eventModal.querySelector("h2").textContent = promotedEvent.querySelector("h2").textContent;
+  eventModal.querySelector("#event-promo-description").textContent = promotedEvent.dataset.promoSummary;
+  const date = eventModal.querySelector("time");
+  date.dateTime = promotedEvent.dataset.eventDate;
+  date.textContent = new Intl.DateTimeFormat("en-US", {
+    weekday: "short", month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
+  }).format(new Date(`${promotedEvent.dataset.eventDate}T12:00:00Z`));
+  eventModal.querySelector("a").href = `events.html#${promotedEvent.id}`;
+  document.body.append(eventModal);
+  const showEventPromo = setupPromo(eventModal);
+  const sessionKey = `blue-hills-promo-v2-${promotedEvent.id}-${promotedEvent.dataset.eventDate}`;
+  showPromoOnce(sessionKey, showEventPromo);
 }
 
-// Keep recurring offers above dated events. Paid placement never changes date order.
-const eventList = document.querySelector("[data-event-list]");
-if (eventList) {
-  const events = [...eventList.querySelectorAll("[data-event-date]")].sort(
-    (a, b) => a.dataset.eventDate.localeCompare(b.dataset.eventDate),
-  );
-  events.forEach((event) => eventList.append(event));
-
-  const today = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "America/New_York",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(new Date());
-  const upcomingEvents = hidePastEvents(events, today);
-  // Feature the first visible event, including today's show.
-  const promotedEvent = upcomingEvents[0];
-  if (promotedEvent && !window.location.hash) {
-    const eventModal = document.createElement("dialog");
-    eventModal.id = "event-special";
-    eventModal.setAttribute("aria-labelledby", "event-promo-title");
-    eventModal.setAttribute("aria-describedby", "event-promo-description");
-    eventModal.innerHTML = `<div class="promo-close-row"><button class="close-modal" type="button" aria-label="Close event popup">×</button></div><div class="promo-content"><p class="promo-label"></p><h2 id="event-promo-title"></h2><time class="event-promo-date"></time><p id="event-promo-description"></p><a class="button">View event</a></div>`;
-    eventModal.querySelector(".promo-label").textContent = promotedEvent.dataset.paidPromotion === "true" ? "Sponsored event" : "Upcoming event";
-    eventModal.querySelector("h2").textContent = promotedEvent.querySelector("h2").textContent;
-    eventModal.querySelector("#event-promo-description").textContent = promotedEvent.dataset.promoSummary;
-    const date = eventModal.querySelector("time");
-    date.dateTime = promotedEvent.dataset.eventDate;
-    date.textContent = new Intl.DateTimeFormat("en-US", {
-      weekday: "short", month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
-    }).format(new Date(`${promotedEvent.dataset.eventDate}T12:00:00Z`));
-    eventModal.querySelector("a").href = `#${promotedEvent.id}`;
-    document.body.append(eventModal);
-    const showEventPromo = setupPromo(eventModal);
-    const sessionKey = `blue-hills-promo-v2-${promotedEvent.id}-${promotedEvent.dataset.eventDate}`;
-    showPromoOnce(sessionKey, showEventPromo);
+async function initEventSchedule() {
+  let list = document.querySelector("[data-event-list]");
+  if (page === "home") {
+    try {
+      const response = await fetch("events.html", { cache: "no-cache" });
+      if (!response.ok) throw new Error("Event schedule unavailable");
+      const schedule = new DOMParser().parseFromString(await response.text(), "text/html");
+      list = schedule.querySelector("[data-event-list]");
+    } catch {
+      // The recurring offer is still available if the schedule cannot load.
+    }
   }
+  const events = [...(list?.querySelectorAll("[data-event-date]") || [])]
+    .sort((a, b) => a.dataset.eventDate.localeCompare(b.dataset.eventDate));
+  events.forEach(event => list.append(event));
+  const calendar = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit",
+  });
+  let lastDate;
+  function refresh() {
+    const today = calendar.format(new Date());
+    if (today === lastDate) return;
+    lastDate = today;
+    events.forEach(event => { event.hidden = event.dataset.eventDate < today; });
+    const previous = document.querySelector("#event-special");
+    if (previous?.open) previous.close();
+    previous?.remove();
+    const next = events.find(event => !event.hidden);
+    if (next && !window.location.hash) showEventPromotion(next);
+    if (!next && page === "home" && !closureNoticeActive) {
+      showPromoOnce("blue-hills-thursday-v2", showPromo);
+    }
+  }
+  refresh();
+  window.setInterval(refresh, 1000);
+  window.addEventListener("pageshow", refresh);
+  document.addEventListener("visibilitychange", refresh);
 }
+if (page === "home" || page === "events") initEventSchedule();
 const selection = new Set();
 document.querySelectorAll("[data-bottle]").forEach((button) => {
   button.addEventListener("click", () => {
