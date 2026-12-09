@@ -1200,6 +1200,14 @@ dialog::backdrop {
   letter-spacing: -0.03em;
   margin-top: 8px;
 }
+.event-promo-flyer {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(34vh, 280px);
+  margin: 0 auto 12px;
+}
 .event-promo-date {
   display: block;
   color: var(--blue-dark);

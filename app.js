@@ -71,8 +71,20 @@ function showEventPromotion(promotedEvent) {
     weekday: "short", month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
   }).format(new Date(`${promotedEvent.dataset.eventDate}T12:00:00Z`));
   eventModal.querySelector("a").href = `events.html#${promotedEvent.id}`;
+  const flyer = promotedEvent.querySelector(".event-flyer img");
+  if (page === "events" && flyer) {
+    const image = flyer.cloneNode(false);
+    image.alt = `${promotedEvent.querySelector("h2").textContent} event flyer`;
+    image.loading = "eager";
+    image.className = "event-promo-flyer";
+    eventModal.querySelector(".promo-content").prepend(image);
+  }
   document.body.append(eventModal);
   const showEventPromo = setupPromo(eventModal);
+  if (page === "events") {
+    showEventPromo();
+    return;
+  }
   const sessionKey = `blue-hills-promo-v2-${promotedEvent.id}-${promotedEvent.dataset.eventDate}`;
   showPromoOnce(sessionKey, showEventPromo);
 }
@@ -96,15 +108,18 @@ async function initEventSchedule() {
     timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit",
   });
   let lastDate;
+  let featuredEvent;
   function refresh() {
     const today = calendar.format(new Date());
     if (today === lastDate) return;
     lastDate = today;
     events.forEach(event => { event.hidden = event.dataset.eventDate < today; });
+    const next = events.find(event => !event.hidden);
+    if (featuredEvent && next === featuredEvent) return;
+    featuredEvent = next;
     const previous = document.querySelector("#event-special");
     if (previous?.open) previous.close();
     previous?.remove();
-    const next = events.find(event => !event.hidden);
     if (next && !window.location.hash) showEventPromotion(next);
     if (!next && page === "home" && !closureNoticeActive) {
       showPromoOnce("blue-hills-thursday-v2", showPromo);
