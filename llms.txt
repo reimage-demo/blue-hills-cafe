@@ -15,7 +15,8 @@ Rental availability, capacity, rates, bottle prices, event admission, and start 
 ## Main pages
 
 - [Home and opening hours](https://bluehillscafe.com/): Location, contact details, weekly hours, Thursday special, and an introduction to the cafe.
-- [Events and Thursday menu](https://bluehillscafe.com/events.html): Dated music nights and celebrations, plus the recurring Thursday meal menu.
+- [Upcoming events](https://bluehillscafe.com/events.html): Dated music nights and celebrations.
+- [$5 Thursday menu](https://bluehillscafe.com/index.html#thursday): Choose one protein and one side.
 - [Private events, bottle service, and catering](https://bluehillscafe.com/host.html): Event space, occasions, bottle requests, Jamaican catering, and the inquiry form.
 - [Quick links](https://bluehillscafe.com/landing-page.html): Short directory of the cafe's main pages and contact options.
 

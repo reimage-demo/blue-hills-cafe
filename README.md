@@ -19,11 +19,11 @@ Run `python3 -m http.server 8077` from this directory.
 
 ## What’s on
 
-- Keep the recurring $5 Thursday banner above the dated event list in `events.html`.
+- Keep the recurring $5 Thursday meal menu in the homepage section at `index.html#thursday`.
 - Add dated events in chronological order with `data-event-date="YYYY-MM-DD"`. The page also sorts them by this date on load.
 - Set `data-paid-promotion="true"` on an event only after its promotion payment is confirmed. All current events are unconfirmed and set to `false`.
 - On page load, past events are hidden and the first remaining event (including today's event) automatically gets a brief, centered pop-up: title, date, `data-promo-summary` (venue and admission details), and a details link. Dates use the cafe’s America/New_York time zone. Only paid promotions say “Sponsored event.” No event pop-up appears when all dates have passed.
-- The Thursday offer opens automatically on the homepage. Each automatic pop-up appears once per tab session; direct links to page sections skip it. The announcement can reopen the Thursday offer on any page.
+- What’s On opens with the next event’s flyer on each visit. The homepage promotes the next event, falling back to the Thursday offer when all dates have passed. Homepage pop-ups appear once per tab session. Direct links to sections skip automatic pop-ups.
 
 ## Search and AI discovery
 
