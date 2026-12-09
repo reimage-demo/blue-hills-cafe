@@ -703,10 +703,17 @@ section[id] {
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
+.event-flyer {
+  place-self: center;
+  max-width: 100%;
+  margin-block: 16px;
+}
 .event-flyer img {
   display: block;
-  width: 100%;
+  width: auto;
   height: auto;
+  max-width: 100%;
+  max-height: clamp(300px, 40vw, 400px);
 }
 .event-poster {
   padding: 40px;
